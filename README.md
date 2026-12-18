@@ -7,4 +7,4 @@ Voir [la charte](hive/charter.md) et [la licence de SDS](reference/LICENSE). Les
 ## Licences
 
 Le portage Rust est distribué sous [BSD-2-Clause](LICENSE), copyright © 2026 biaphotoparis.
-Les sources C de SDS conservent leurs [mentions d’origine](reference/LICENSE). Les licences MIT des [automatismes GitHub](.github/workflows/LICENSE) et du [lanceur](bee/sandbox/LICENSE) sont conservées séparément.
+Les sources C de SDS conservent leurs [mentions d’origine](reference/LICENSE). Les licences MIT des [automatismes GitHub](.github/LICENSE) et du [lanceur](bee/sandbox/LICENSE) sont conservées séparément.
