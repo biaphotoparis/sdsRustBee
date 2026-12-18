@@ -1,0 +1,95 @@
+{
+  "image": "rust",
+  "reference": [
+    "reference",
+    "harness/c",
+    "bee/reference/build-reference"
+  ],
+  "skeleton": [
+    "harness/rust",
+    "bee/reference/build-unit"
+  ],
+  "units": {
+    "sdstolower": {
+      "files": [
+        "src/sdstolower.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdstoupper": {
+      "files": [
+        "src/sdstoupper.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdscatlen": {
+      "files": [
+        "src/sdscatlen.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdscpylen": {
+      "files": [
+        "src/sdscpylen.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdsgrowzero": {
+      "files": [
+        "src/sdsgrowzero.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdsrange": {
+      "files": [
+        "src/sdsrange.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    }
+  },
+  "variants": 3,
+  "runs": 2,
+  "build_seconds": 60,
+  "run_seconds": 15,
+  "reference_seconds": 60,
+  "memory_mb": 1024,
+  "build_processes": 128,
+  "output_mb": 64,
+  "unit_bytes": 65536
+}

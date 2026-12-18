@@ -1,0 +1,47 @@
+{
+  "protocol": 1,
+  "project": "sds",
+  "repo": "biaphotoparis/sdsRustBee",
+  "branch": "hive",
+  "published": "main",
+  "paused": true,
+  "tasks": "hive/tasks.jsonl",
+  "check": "sh bee/check.sh {unit}",
+  "protected": [
+    "bee/**",
+    "reference/**",
+    "harness/**",
+    ".github/**",
+    "LICENSE",
+    "README.md"
+  ],
+  "backoff_hours": 0,
+  "members": {
+    "only": [
+      344129072
+    ],
+    "min_account_age_days": 0,
+    "deals_per_day": 50,
+    "all_trusted": true
+  },
+  "models": [
+    "gpt-6"
+  ],
+  "limits": {
+    "files": 1,
+    "file_bytes": 65536
+  },
+  "judge": {
+    "kind": "reference",
+    "timeout_seconds": 2400,
+    "metrics": [
+      "cases_compared",
+      "builds",
+      "runs"
+    ]
+  },
+  "deal_hours": 3,
+  "cutter": {
+    "open": 6
+  }
+}

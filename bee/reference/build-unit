@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "${BEE_SRC:-/src}"
+out=${BEE_OUT:-/out}
+case "$1" in sdstoupper|sdstolower|sdsgrowzero|sdsrange|sdscatlen|sdscpylen) ;; *) exit 2;; esac
+read -r nonce
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp "src/$1.rs" "$tmp/unit.rs"
+cp harness/rust/lib.rs "$tmp/"
+if grep -Ew 'extern|include|include_bytes|include_str|unsafe|std|mod|macro_rules|env|option_env' "$tmp/unit.rs" || grep '#' "$tmp/unit.rs"; then exit 1; fi
+rustc -C linker=gcc --edition 2021 -O -C overflow-checks=yes -C panic=abort --crate-type rlib --crate-name port "$tmp/lib.rs" -o "$tmp/libport.rlib"
+pad=$((0x$(printf %.7s "$nonce") % 8192 + 1))
+printf '#![forbid(unsafe_code)]\nstatic PAD: [u8; %s] = [1; %s];\n' "$pad" "$pad" > "$tmp/main.rs"
+cat harness/rust/driver.rs >> "$tmp/main.rs"
+BEE_NONCE="$nonce" rustc -C linker=gcc --edition 2021 -O -C overflow-checks=yes -C panic=abort --extern port="$tmp/libport.rlib" "$tmp/main.rs" -o "$out/driver"

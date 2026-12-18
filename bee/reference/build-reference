@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "${BEE_SRC:-/src}"
+out=${BEE_OUT:-/out}
+# Unsigned bytes keep ctype arguments in range even above 127.
+gcc -O2 -std=gnu11 -funsigned-char -Ireference harness/c/reference.c reference/sds.c -o "$out/reference"
+gcc -O2 -Wall -Wextra -Werror harness/c/generate.c -o "$out/generate"
