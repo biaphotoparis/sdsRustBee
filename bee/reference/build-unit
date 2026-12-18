@@ -2,7 +2,7 @@
 set -eu
 cd "${BEE_SRC:-/src}"
 out=${BEE_OUT:-/out}
-case "$1" in sdstoupper|sdstolower|sdsgrowzero|sdsrange|sdscatlen|sdscpylen) ;; *) exit 2;; esac
+case "$1" in sdstoupper|sdstolower|sdsgrowzero|sdsrange|sdscatlen|sdscpylen|sdscat|sdscpy|sdstrim|sdscmp|sdsmapchars|sdsfromlonglong|sdscatrepr|sdsupdatelen) ;; *) exit 2;; esac
 read -r nonce
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

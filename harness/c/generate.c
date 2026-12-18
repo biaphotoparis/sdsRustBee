@@ -37,6 +37,36 @@ int main(int argc, char **argv) {
             uint32_t target = i < 8 ? sizes[7-i] : draw()%1025;
             memcpy(bytes+n,&target,4);
             m = 4;
+        } else if (!strcmp(u,"sdsfromlonglong")) {
+            const int64_t limits[] = {INT64_MIN, INT64_MAX, 0, 1, -1, 10, -10, 10000000000LL};
+            n = 0;
+            m = 8;
+            if (i < 8) memcpy(bytes,&limits[i],8);
+        } else if (!strcmp(u,"sdsupdatelen")) {
+            if (n && i%3 == 0) bytes[draw()%n] = 0;
+            if (n && i%3 == 1) bytes[n-1] = 0;
+        } else if (!strcmp(u,"sdsmapchars")) {
+            m = i < 8 ? 2*(unsigned)i : 2*(draw()%257);
+            if (n && m >= 4) {
+                bytes[n] = bytes[0];
+                if (i%2) bytes[n+1] = bytes[0];
+            }
+        } else if (!strcmp(u,"sdscmp")) {
+            m = draw()%513;
+            if (i%4 == 0) m = n;
+            if (i%4 == 1 && n) m = n-1;
+            if (i%4 != 3) memcpy(bytes+n,bytes,n<m?n:m);
+            if (i%4 == 2 && n && m) bytes[n+(n<m?n:m)-1] ^= 0xff;
+        } else if (!strcmp(u,"sdscat") || !strcmp(u,"sdscpy") ||
+                   !strcmp(u,"sdstrim") || !strcmp(u,"sdscatrepr")) {
+            m = i < 8 ? sizes[7-i] : draw()%513;
+            if (m && i%3 == 0) bytes[n+m/2] = 0;
+            if (!strcmp(u,"sdstrim") && n && m) {
+                bytes[n] = 'a';
+                bytes[0] = 'a';
+                if (i%2) bytes[n-1] = 'a';
+                if (i == 3) memset(bytes,'a',n);
+            }
         } else if (!strcmp(u,"sdscatlen") || !strcmp(u,"sdscpylen")) {
             m = i < 8 ? sizes[7-i] : draw()%513;
         }
