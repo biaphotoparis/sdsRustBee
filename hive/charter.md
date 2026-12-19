@@ -35,3 +35,26 @@ Le lanceur bee/sandbox/sans-docker.sh est adapté de Bee-ruche/cjsonRustBee (lic
 | `sdsrange` | `src/sdsrange.rs` |
 | `sdstolower` | `src/sdstolower.rs` |
 | `sdstoupper` | `src/sdstoupper.rs` |
+| `sdscat` | `src/sdscat.rs` |
+| `sdscpy` | `src/sdscpy.rs` |
+| `sdstrim` | `src/sdstrim.rs` |
+| `sdscmp` | `src/sdscmp.rs` |
+| `sdsmapchars` | `src/sdsmapchars.rs` |
+| `sdsfromlonglong` | `src/sdsfromlonglong.rs` |
+| `sdscatrepr` | `src/sdscatrepr.rs` |
+| `sdsupdatelen` | `src/sdsupdatelen.rs` |
+
+## Deuxième lot
+
+Même signature et mêmes contraintes que pour le premier lot. Les huit fonctions sont indépendantes. Ne modifier ni les tests, ni le code C, ni une autre fonction.
+
+La valeur exacte de memcmp dépend de la bibliothèque C. Pour sdscmp, le juge compile les sources SDS inchangées avec la comparaison octet par octet de harness/c/compare.c. Le signe correspond à la comparaison native. La valeur absolue peut différer. Le résultat de cette référence est comparé intégralement.
+
+- `sdscat` — Ajouter les octets de arg précédant le premier zéro, ou tout arg si aucun zéro.
+- `sdscpy` — Remplacer s par les octets de arg précédant le premier zéro, ou tout arg si aucun zéro.
+- `sdstrim` — Retirer aux deux extrémités de s les octets présents dans arg avant son premier zéro. Le zéro terminal du jeu de caractères compte aussi, comme dans strchr.
+- `sdscmp` — Comparer s et arg comme sdscmp. Remplacer s par les 4 octets little-endian du résultat i32 exact de la référence C (écart des premiers octets différents avec la comparaison portable du juge, sinon comparaison des longueurs avec -1, 0 ou 1).
+- `sdsmapchars` — Découper arg en deux moitiés de même longueur, source puis destination. Remplacer chaque octet selon sa première correspondance dans la source, une seule fois.
+- `sdsfromlonglong` — Lire arg comme un i64 little-endian et placer son écriture décimale ASCII dans s initialement vide, signe moins inclus pour les valeurs négatives.
+- `sdscatrepr` — Ajouter à s la représentation de arg entre guillemets, avec les échappements de sdscatrepr en locale C, y compris les octets non imprimables.
+- `sdsupdatelen` — Tronquer s au premier octet zéro, sans le conserver. Sans zéro, conserver toute la chaîne. Argument vide.
