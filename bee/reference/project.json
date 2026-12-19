@@ -81,6 +81,102 @@
       "case_bytes": 1028,
       "answer_bytes": 1024,
       "refuses": false
+    },
+    "sdscat": {
+      "files": [
+        "src/sdscat.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdscpy": {
+      "files": [
+        "src/sdscpy.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdstrim": {
+      "files": [
+        "src/sdstrim.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdscmp": {
+      "files": [
+        "src/sdscmp.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdsmapchars": {
+      "files": [
+        "src/sdsmapchars.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdsfromlonglong": {
+      "files": [
+        "src/sdsfromlonglong.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
+    },
+    "sdscatrepr": {
+      "files": [
+        "src/sdscatrepr.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 2562,
+      "refuses": false
+    },
+    "sdsupdatelen": {
+      "files": [
+        "src/sdsupdatelen.rs"
+      ],
+      "blank": [
+        "bee/reference/blank.rs"
+      ],
+      "cases": 2048,
+      "case_bytes": 1028,
+      "answer_bytes": 1024,
+      "refuses": false
     }
   },
   "variants": 3,
