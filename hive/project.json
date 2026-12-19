@@ -25,7 +25,8 @@
     "all_trusted": true
   },
   "models": [
-    "gpt-6"
+    "gpt-6",
+    "claude-sonnet-5-5"
   ],
   "limits": {
     "files": 1,
