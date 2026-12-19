@@ -1,6 +1,6 @@
 # sdsRustBee
 
-Portage en Rust sûr de la bibliothèque de chaînes binaires SDS. Le premier lot comprend six fonctions à implémenter. Chaque proposition est comparée à la version C sur des entrées identiques.
+Portage en Rust sûr de la bibliothèque de chaînes binaires SDS. Le premier lot couvre six fonctions et le second en prévoit huit autres. Chaque proposition est comparée à la version C sur des entrées identiques.
 
 Voir [la charte](hive/charter.md) et [la licence de SDS](reference/LICENSE). Les tâches sont réservées à la propriétaire pendant les essais.
 
